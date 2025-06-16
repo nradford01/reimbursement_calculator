@@ -1,22 +1,12 @@
-# README
-## inital notes from reading of prompt
-reimbursement for set of projects.
-
-class = projects
-  start_date, end_date, city_cost
-
-need to input the dates ranges,
-determine if a merge is needed,
-low vs high cost needs determined,
-build a pay scale
-1st and last = travel
-travel =55
-low=75
-high = 85
-
+# SETUP
+1. Pull Project
+2. Bundle install
+3. "bundle exec rspec spec/models/project_spec.rb"
 
 ## Outstanding scope questions if this were an actual client project:
 1. Weekends? Do they work them?
-2. Prioritize high or low cost if there is a project in both at an overlapping timeframe?
-3. do we need to restain the original project dates?
-4. how are we scoping which projects to merge? I assume it is by a worker, but for the scope of this assignment will just pass in the other projects.
+2. Should the code prioritize high or low cost  cities if there is a project in both at an overlapping timeframe?
+3. If the overlapping projects do not overlap the entire time, should some days be calculated as HCOL and some LCOL?
+4. How are we scoping which projects to merge? I assume it is by a worker, but for the scope of this assignment will just pass in the other projects.
+
+

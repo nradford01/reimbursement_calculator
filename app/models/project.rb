@@ -7,7 +7,12 @@ class Project < ApplicationRecord
   HIGH_COL = 85
   LOW_COL = 75
 
-  def calculate_cost
+  def self.calculate_total_reimbursement_amount(projects)
+    combined_projects = Project.combine_projects(projects)
+    combined_projects.sum(&:calculate_project_cost)
+  end
+
+  def calculate_project_cost
     days = date_range.count
     if days <= 2
       travel_day_value(days)
@@ -28,7 +33,7 @@ class Project < ApplicationRecord
       
       project1.start_date = [project1.start_date, project2.start_date].min
       project1.end_date = [project1.end_date, project2.end_date].max
-      project1.city_cost = "high_col" if project2.city_cost == "high_col"
+      project1.city_cost = "high_col" if project2.city_cost == "high_col" # Making an executive decision to give the worker the HCOL amount. This is in my list of questions I would clarify with the "Client".
       project1.save
       
       working_projects.delete(project2)
