@@ -24,16 +24,18 @@ RSpec.describe Project, type: :model do
     end
   end
 
-  describe "overlapping dates should merge" do
+  describe "combine_projects" do
     it "merges overlapping date ranges" do
       project1 = Project.create(start_date: Date.new(2023, 1, 1), end_date: Date.new(2023, 1, 10))
       project2 = Project.create(start_date: Date.new(2023, 1, 5), end_date: Date.new(2023, 1, 15))
       project3 = Project.create(start_date: Date.new(2023, 1, 20), end_date: Date.new(2023, 1, 25))
 
-   
-
-      expect(project1.start_date).to eq(Date.new(2023, 1, 1))
-      expect(project1.end_date).to eq(Date.new(2023, 1, 15))
+      combined_projects = Project.combine_projects([project1, project2, project3])
+      expect(combined_projects.size).to eq(2)
+      expect(combined_projects.first.start_date).to eq(Date.new(2023, 1, 1))
+      expect(combined_projects.first.end_date).to eq(Date.new(2023, 1, 15))
+      expect(combined_projects.last.start_date).to eq(Date.new(2023, 1, 20))
+      expect(combined_projects.last.end_date).to eq(Date.new(2023, 1, 25))
     end
   end
 end
